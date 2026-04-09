@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to LibraryMS{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="hero-content">
+                    <h1 class="display-3 fw-bold mb-4">
+                        Discover Your <span class="text-warning">Next Great</span> Read
+                    </h1>
+                    <p class="lead mb-4">
+                        Welcome to LibraryMS - your gateway to thousands of books. 
+                        Read, learn, and grow with our comprehensive digital library management system.
+                    </p>
+                    <div class="hero-buttons">
+                        {% if not session.user_id %}
+                            <a href="{{ url_for('register') }}" class="btn btn-hero btn-hero-primary">
+                                <i class="fas fa-user-plus me-2"></i>Get Started
+                            </a>
+                            <a href="{{ url_for('login') }}" class="btn btn-hero btn-hero-outline">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </a>
+                        {% else %}
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-hero btn-hero-primary">
+                                <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                            </a>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="hero-stats row g-3">
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <div class="stat-number counter" data-target="5000">0</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <div class="stat-number counter" data-target="1000">0</div>
+                                <div class="stat-label">Readers</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <div class="stat-number counter" data-target="50">0</div>
+                                <div class="stat-label">Categories</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Library" class="img-fluid rounded-3 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5" style="background: var(--bg-light);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">Why Choose <span class="text-gradient">LibraryMS</span></h2>
+            <p class="lead text-secondary">Experience reading like never before with our modern library system</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card-custom text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Easy Borrowing</h3>
+                    <p>Simple and quick book borrowing process with automated returns and reminders.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card-custom text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Smart Search</h3>
+                    <p>Find your favorite books instantly with our intelligent search engine.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card-custom text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your reading history and borrowing statistics with detailed insights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Books Section -->
+<section class="popular-books py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="display-5 fw-bold mb-3">Popular <span class="text-gradient">Books</span></h2>
+            <p class="lead text-secondary">Discover what other readers are loving</p>
+        </div>
+        <div class="row g-4" id="popularBooks">
+            <!-- Books will be loaded dynamically -->
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{{ url_for('books') }}" class="btn btn-custom btn-custom-primary">
+                <i class="fas fa-book me-2"></i>View All Books
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="display-5 fw-bold mb-4 text-white">Ready to Start Reading?</h2>
+        <p class="lead mb-4 text-white-50">Join thousands of readers who are already using our platform.</p>
+        {% if not session.user_id %}
+            <a href="{{ url_for('register') }}" class="btn btn-hero btn-hero-primary">
+                <i class="fas fa-user-plus me-2"></i>Sign Up Now
+            </a>
+        {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-hero btn-hero-primary">
+                <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Counter Animation Script -->
+<script>
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+
+    const animateCounters = () => {
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 20);
+                } else {
+                    counter.innerText = target.toLocaleString();
+                }
+            };
+            updateCount();
+        });
+    };
+
+    // Start animation when element is in viewport
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.hero-stats').forEach(el => observer.observe(el));
+
+    // Load Popular Books
+    fetch('/api/search-books?q=')
+        .then(response => response.json())
+        .then(books => {
+            const container = document.getElementById('popularBooks');
+            if (books.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No books available yet.</p></div>';
+                return;
+            }
+            books.slice(0, 4).forEach((book, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-3 col-sm-6';
+                col.setAttribute('data-aos', 'fade-up');
+                col.setAttribute('data-aos-delay', (index + 1) * 100);
+                col.innerHTML = `
+                    <div class="card card-custom h-100 book-card">
+                        <span class="book-badge badge bg-success">Available</span>
+                        <img src="{{ url_for('static', filename='uploads/') }}${book.cover}" 
+                             class="card-img-top book-cover" 
+                             alt="${book.title}"
+                             onerror="this.src='{{ url_for('static', filename='images/default-book.jpg') }}'">
+                        <div class="book-overlay">
+                            <div>
+                                <h5 class="book-title">${book.title}</h5>
+                                <p class="book-author">${book.author}</p>
+                                <span class="badge bg-light text-dark">${book.available} available</span>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">${book.title}</h5>
+                            <p class="card-text text-muted mb-2">${book.author}</p>
+                            <div class="mt-auto">
+                                <span class="badge bg-success-custom">${book.available} Available</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        })
+        .catch(err => {
+            console.error('Error loading books:', err);
+            document.getElementById('popularBooks').innerHTML = '<div class="col-12 text-center"><p class="text-muted">Unable to load books.</p></div>';
+        });
+</script>
+{% endblock %}
